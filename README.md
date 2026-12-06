@@ -51,3 +51,5 @@ The workflow in `.github/workflows/ci-and-pages.yml` runs `pytest`, executes the
 1. Push this repository to GitHub with `main` as the default branch.
 2. In GitHub, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 3. Preview the generated dashboard locally at any time by opening `docs/index.html` in a browser after running `main.py --out-html docs/index.html`.
+
+https://bharathcseiot.github.io/yaral-health-engine/
