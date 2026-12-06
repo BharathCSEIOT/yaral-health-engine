@@ -1,0 +1,19 @@
+rule rule_02_suspicious_lsass_access {
+  meta:
+    author = "Detection Engineering"
+    description = "Detects suspicious handle access to LSASS memory"
+    mitre_attack = "T1003"
+    severity = "HIGH"
+    tuning_status = "active"
+    last_tuned_reason = "Baseline exclusion for endpoint protection agent"
+
+  events:
+    $e.metadata.event_type = "PROCESS_OPEN"
+    $e.target.process.file.full_path = /lsass\.exe$/ nocase
+    $e.principal.process.file.full_path != /defender\.exe$/ nocase
+    $e.target.process.file.sha256 != ""
+    $e.security_result.action = "ALLOW"
+
+  condition:
+    $e
+}

@@ -1,0 +1,24 @@
+rule rule_04_cred_dump_rundll32 {
+  meta:
+    author = "Detection Engineering"
+    description = "Detects credential dumping via rundll32 MiniDump"
+    mitre_attack = "T1003.001"
+    severity = "HIGH"
+    tuning_status = "active"
+    last_tuned_reason = "Initial deployment baseline"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    $e.target.process.file.full_path = /rundll32\.exe$/ nocase
+    $e.target.process.command_line = /MiniDump/ nocase
+    $e.principal.process.file.full_path != ""
+    $e.principal.hostname = $host
+    $e.principal.user.userid != ""
+    $e.target.process.pid > 0
+
+  match:
+    $host over 5m
+
+  condition:
+    $e
+}

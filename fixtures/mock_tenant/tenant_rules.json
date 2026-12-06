@@ -1,0 +1,52 @@
+[
+  {
+    "ruleId": "ru_0001",
+    "ruleName": "rule_01_encoded_powershell",
+    "ruleText": "rule rule_01_encoded_powershell {\n  meta:\n    author = \"Detection Engineering\"\n    description = \"Detects encoded PowerShell command line execution\"\n    mitre_attack = \"T1059.001\"\n    severity = \"HIGH\"\n    tuning_status = \"tuned\"\n    last_tuned_reason = \"Excluded approved administrative automation wrapper\"\n\n  events:\n    $e.metadata.event_type = \"PROCESS_LAUNCH\"\n    $e.metadata.vendor_name = \"EndpointTelemetry\"\n    $e.metadata.product_name = \"EDR\"\n    $e.target.process.command_line = /powershell.*-enc/ nocase\n    $e.principal.ip != \"\"\n\n  match:\n    $host over 5m\n\n  outcome:\n    $risk_score = 75\n\n  condition:\n    $e\n}\n",
+    "liveRuleEnabled": true,
+    "alertingEnabled": true,
+    "compilationState": "SUCCEEDED",
+    "detectionCount7d": 18,
+    "lastUpdated": "2026-12-01T10:15:00Z"
+  },
+  {
+    "ruleId": "ru_0002",
+    "ruleName": "rule_02_suspicious_lsass_access",
+    "ruleText": "rule rule_02_suspicious_lsass_access {\n  meta:\n    author = \"Detection Engineering\"\n    description = \"Detects suspicious handle access to LSASS memory\"\n    mitre_attack = \"T1003\"\n    severity = \"HIGH\"\n    tuning_status = \"active\"\n    last_tuned_reason = \"Baseline exclusion for endpoint protection agent\"\n\n  events:\n    $e.metadata.event_type = \"PROCESS_OPEN\"\n    $e.target.process.file.full_path = /lsass\\.exe$/ nocase\n    $e.principal.process.file.full_path != /defender\\.exe$/ nocase\n    $e.target.process.file.sha256 != \"\"\n    $e.security_result.action = \"ALLOW\"\n\n  condition:\n    $e\n}\n",
+    "liveRuleEnabled": true,
+    "alertingEnabled": true,
+    "compilationState": "SUCCEEDED",
+    "detectionCount7d": 12,
+    "lastUpdated": "2026-12-02T08:30:00Z"
+  },
+  {
+    "ruleId": "ru_0003",
+    "ruleName": "rule_03_unusual_outbound_smb",
+    "ruleText": "rule rule_03_unusual_outbound_smb {\n  meta:\n    author = \"Detection Engineering\"\n    description = \"Detects outbound SMB connections on port 445\"\n    mitre_attack = \"T1021.002\"\n    severity = \"MEDIUM\"\n    tuning_status = \"needs_tuning\"\n\n  events:\n    $e.metadata.event_type = \"NETWORK_CONNECTION\"\n    $e.target.port = 445\n    $e.principal.ip != \"\"\n    $e.target.ip != \"\"\n\n  condition:\n    $e\n}\n",
+    "liveRuleEnabled": true,
+    "alertingEnabled": true,
+    "compilationState": "SUCCEEDED",
+    "detectionCount7d": 140,
+    "lastUpdated": "2026-12-03T14:20:00Z"
+  },
+  {
+    "ruleId": "ru_0004",
+    "ruleName": "rule_04_cred_dump_rundll32",
+    "ruleText": "rule rule_04_cred_dump_rundll32 {\n  meta:\n    author = \"Detection Engineering\"\n    description = \"Detects credential dumping via rundll32 MiniDump\"\n    mitre_attack = \"T1003.001\"\n    severity = \"HIGH\"\n    tuning_status = \"active\"\n    last_tuned_reason = \"Initial deployment baseline\"\n\n  events:\n    $e.metadata.event_type = \"PROCESS_LAUNCH\"\n    $e.target.process.file.full_path = /rundll32\\.exe$/ nocase\n    $e.target.process.command_line = /MiniDump/ nocase\n    $e.principal.process.file.full_path != \"\"\n    $e.principal.hostname = $host\n    $e.principal.user.userid != \"\"\n    $e.target.process.pid > 0\n\n  match:\n    $host over 5m\n\n  condition:\n    $e\n}\n",
+    "liveRuleEnabled": true,
+    "alertingEnabled": true,
+    "compilationState": "SUCCEEDED",
+    "detectionCount7d": 32,
+    "lastUpdated": "2026-12-04T09:00:00Z"
+  },
+  {
+    "ruleId": "ru_0005",
+    "ruleName": "rule_05_cred_dump_comsvcs",
+    "ruleText": "rule rule_05_cred_dump_comsvcs {\n  meta:\n    author = \"Detection Engineering\"\n    description = \"Detects credential dumping referencing comsvcs.dll\"\n    mitre_attack = \"T1003.001\"\n    severity = \"HIGH\"\n    tuning_status = \"active\"\n    last_tuned_reason = \"Initial deployment baseline\"\n\n  events:\n    $e.metadata.event_type = \"PROCESS_LAUNCH\"\n    $e.target.process.file.full_path = /rundll32\\.exe$/ nocase\n    $e.target.process.command_line = /comsvcs\\.dll/ nocase\n    $e.principal.process.file.full_path != \"\"\n    $e.principal.hostname = $host\n    $e.principal.user.userid != \"\"\n    $e.target.file.full_path != \"\"\n\n  match:\n    $host over 5m\n\n  condition:\n    $e\n}\n",
+    "liveRuleEnabled": true,
+    "alertingEnabled": true,
+    "compilationState": "SUCCEEDED",
+    "detectionCount7d": 28,
+    "lastUpdated": "2026-12-04T09:10:00Z"
+  }
+]

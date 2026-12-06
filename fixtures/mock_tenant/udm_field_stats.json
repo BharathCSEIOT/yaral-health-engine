@@ -1,0 +1,59 @@
+[
+  {
+    "fieldPath": "target.process.file.sha256",
+    "totalEvents": 10000,
+    "nullCount": 9200,
+    "nullRate": 0.92,
+    "topValues": [
+      {
+        "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 180,
+        "ratio": 0.02
+      }
+    ]
+  },
+  {
+    "fieldPath": "target.ip",
+    "totalEvents": 10000,
+    "nullCount": 500,
+    "nullRate": 0.05,
+    "topValues": [
+      {
+        "value": "198.51.100.42",
+        "count": 6800,
+        "ratio": 0.68
+      },
+      {
+        "value": "203.0.113.15",
+        "count": 900,
+        "ratio": 0.09
+      }
+    ]
+  },
+  {
+    "fieldPath": "target.process.command_line",
+    "totalEvents": 10000,
+    "nullCount": 400,
+    "nullRate": 0.04,
+    "topValues": [
+      {
+        "value": "svchost.exe -k netsvcs",
+        "count": 1200,
+        "ratio": 0.12
+      }
+    ]
+  },
+  {
+    "fieldPath": "principal.ip",
+    "totalEvents": 10000,
+    "nullCount": 300,
+    "nullRate": 0.03,
+    "topValues": [
+      {
+        "value": "192.0.2.10",
+        "count": 1500,
+        "ratio": 0.15
+      }
+    ]
+  }
+]

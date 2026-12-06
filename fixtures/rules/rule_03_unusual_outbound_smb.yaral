@@ -1,0 +1,17 @@
+rule rule_03_unusual_outbound_smb {
+  meta:
+    author = "Detection Engineering"
+    description = "Detects outbound SMB connections on port 445"
+    mitre_attack = "T1021.002"
+    severity = "MEDIUM"
+    tuning_status = "needs_tuning"
+
+  events:
+    $e.metadata.event_type = "NETWORK_CONNECTION"
+    $e.target.port = 445
+    $e.principal.ip != ""
+    $e.target.ip != ""
+
+  condition:
+    $e
+}

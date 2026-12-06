@@ -1,0 +1,26 @@
+rule rule_01_encoded_powershell {
+  meta:
+    author = "Detection Engineering"
+    description = "Detects encoded PowerShell command line execution"
+    mitre_attack = "T1059.001"
+    severity = "HIGH"
+    tuning_status = "tuned"
+    last_tuned_reason = "Excluded approved administrative automation wrapper"
+
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    $e.metadata.vendor_name = "EndpointTelemetry"
+    $e.metadata.product_name = "EDR"
+    $e.target.process.command_line = /powershell.*-enc/ nocase
+    $e.principal.process.command_line != /approved_admin_wrapper/ nocase
+    $e.principal.ip != ""
+
+  match:
+    $host over 5m
+
+  outcome:
+    $risk_score = 75
+
+  condition:
+    $e
+}

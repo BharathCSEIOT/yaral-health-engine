@@ -1,0 +1,290 @@
+{
+  "type": "message",
+  "attachments": [
+    {
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "contentUrl": null,
+      "content": {
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "type": "AdaptiveCard",
+        "version": "1.4",
+        "body": [
+          {
+            "type": "TextBlock",
+            "text": "YARA-L Rule Health & Governance Audit",
+            "weight": "Bolder",
+            "size": "Large",
+            "wrap": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "Mode: full | Generated: 2026-12-06T15:51:15Z",
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None",
+            "wrap": true
+          },
+          {
+            "type": "FactSet",
+            "separator": true,
+            "facts": [
+              {
+                "title": "Rules Scanned",
+                "value": "5"
+              },
+              {
+                "title": "Total Findings",
+                "value": "5"
+              },
+              {
+                "title": "HIGH",
+                "value": "3"
+              },
+              {
+                "title": "MEDIUM",
+                "value": "2"
+              },
+              {
+                "title": "LOW",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "type": "TextBlock",
+            "text": "Top Audit Findings",
+            "weight": "Bolder",
+            "size": "Medium",
+            "separator": true,
+            "spacing": "Medium"
+          },
+          {
+            "type": "Container",
+            "separator": true,
+            "spacing": "Small",
+            "items": [
+              {
+                "type": "ColumnSet",
+                "columns": [
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "[HIGH]",
+                        "weight": "Bolder",
+                        "color": "Attention",
+                        "size": "Small"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "stretch",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "**rule_01_encoded_powershell** (`drift_auditor`)",
+                        "wrap": true,
+                        "size": "Small"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "TextBlock",
+                "text": "Content hash drift detected between Git (7d5e2dd1cab7) and tenant (755774e005d3).",
+                "wrap": true,
+                "size": "Small",
+                "isSubtle": true,
+                "spacing": "None"
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "separator": true,
+            "spacing": "Small",
+            "items": [
+              {
+                "type": "ColumnSet",
+                "columns": [
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "[HIGH]",
+                        "weight": "Bolder",
+                        "color": "Attention",
+                        "size": "Small"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "stretch",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "**rule_02_suspicious_lsass_access** (`field_auditor`)",
+                        "wrap": true,
+                        "size": "Small"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "TextBlock",
+                "text": "UDM field 'target.process.file.sha256' has 92% null rate (threshold 80%) across 10,000 events.",
+                "wrap": true,
+                "size": "Small",
+                "isSubtle": true,
+                "spacing": "None"
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "separator": true,
+            "spacing": "Small",
+            "items": [
+              {
+                "type": "ColumnSet",
+                "columns": [
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "[HIGH]",
+                        "weight": "Bolder",
+                        "color": "Attention",
+                        "size": "Small"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "stretch",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "**rule_04_cred_dump_rundll32 <-> rule_05_cred_dump_comsvcs** (`overlap_detector`)",
+                        "wrap": true,
+                        "size": "Small"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "TextBlock",
+                "text": "Pairwise Jaccard similarity is 80% (>= 60% threshold); combined 7d detections: 60.",
+                "wrap": true,
+                "size": "Small",
+                "isSubtle": true,
+                "spacing": "None"
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "separator": true,
+            "spacing": "Small",
+            "items": [
+              {
+                "type": "ColumnSet",
+                "columns": [
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "[MEDIUM]",
+                        "weight": "Bolder",
+                        "color": "Warning",
+                        "size": "Small"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "stretch",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "**rule_03_unusual_outbound_smb** (`drift_auditor`)",
+                        "wrap": true,
+                        "size": "Small"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "TextBlock",
+                "text": "High 7d detection volume (140 > 50) without required tuning metadata: last_tuned_reason.",
+                "wrap": true,
+                "size": "Small",
+                "isSubtle": true,
+                "spacing": "None"
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "separator": true,
+            "spacing": "Small",
+            "items": [
+              {
+                "type": "ColumnSet",
+                "columns": [
+                  {
+                    "type": "Column",
+                    "width": "auto",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "[MEDIUM]",
+                        "weight": "Bolder",
+                        "color": "Warning",
+                        "size": "Small"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "stretch",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "**rule_03_unusual_outbound_smb** (`field_auditor`)",
+                        "wrap": true,
+                        "size": "Small"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "TextBlock",
+                "text": "UDM field 'target.ip' is dominated by value '198.51.100.42' (68% > 40% threshold).",
+                "wrap": true,
+                "size": "Small",
+                "isSubtle": true,
+                "spacing": "None"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

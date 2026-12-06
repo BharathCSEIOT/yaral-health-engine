@@ -1,0 +1,11 @@
+max_null_rate: 0.80
+noisy_value_threshold: 0.40
+min_overlap_similarity: 0.60
+high_detection_threshold_7d: 50
+required_meta_fields:
+  - author
+  - description
+  - mitre_attack
+  - severity
+  - tuning_status
+  - last_tuned_reason
